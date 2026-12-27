@@ -130,7 +130,11 @@ function SectionView({ id, onJump }: { id: SectionId; onJump: (id: SectionId) =>
 }
 
 export function Studio() {
-  const [section, setSection] = React.useState<SectionId>("overview");
+  const [section, setSection] = React.useState<SectionId>(() => {
+    if (typeof window === "undefined") return "overview";
+    const fromHash = window.location.hash.replace("#", "");
+    return isSectionId(fromHash) ? fromHash : "overview";
+  });
   const [navOpen, setNavOpen] = React.useState(false);
   const [searchOpen, setSearchOpen] = React.useState(false);
 
@@ -138,14 +142,33 @@ export function Studio() {
     setSection(id);
     setNavOpen(false);
     const url = new URL(window.location.href);
-    url.hash = id;
-    window.history.replaceState(null, "", url);
+    if (url.hash !== `#${id}`) {
+      url.hash = id;
+      window.history.pushState({ section: id }, "", url);
+    }
     window.scrollTo({ top: 0 });
   }, []);
 
   React.useEffect(() => {
-    const fromHash = window.location.hash.replace("#", "");
-    if (isSectionId(fromHash)) setSection(fromHash);
+    const syncFromLocation = () => {
+      const fromHash = window.location.hash.replace("#", "");
+      if (fromHash === "content") return;
+      if (isSectionId(fromHash)) {
+        setSection(fromHash);
+        window.scrollTo({ top: 0 });
+      } else if (!fromHash) {
+        setSection("overview");
+        window.scrollTo({ top: 0 });
+      }
+    };
+
+    window.addEventListener("popstate", syncFromLocation);
+    window.addEventListener("hashchange", syncFromLocation);
+    syncFromLocation();
+    return () => {
+      window.removeEventListener("popstate", syncFromLocation);
+      window.removeEventListener("hashchange", syncFromLocation);
+    };
   }, []);
 
   React.useEffect(() => {

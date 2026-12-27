@@ -53,17 +53,45 @@ type ButtonProps = React.ComponentProps<"button"> &
   };
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
-  { className, variant, size, asChild = false, loading = false, still = false, disabled, children, ...props },
+  {
+    className,
+    variant,
+    size,
+    asChild = false,
+    loading = false,
+    still = false,
+    disabled,
+    children,
+    onClick,
+    ...props
+  },
   ref,
 ) {
   const Comp = asChild ? Slot : "button";
+  const unavailable = Boolean(disabled || loading);
+  const handleClick: React.MouseEventHandler<HTMLElement> = (event) => {
+    if (unavailable) {
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
+    onClick?.(event as React.MouseEvent<HTMLButtonElement>);
+  };
+
   return (
     <Comp
       ref={ref}
       data-loading={loading ? "" : undefined}
       aria-busy={loading || undefined}
-      disabled={disabled || loading}
-      className={cn(buttonVariants({ variant, size }), !still && "ember-press", className)}
+      aria-disabled={unavailable || undefined}
+      disabled={asChild ? undefined : unavailable}
+      onClick={handleClick}
+      className={cn(
+        buttonVariants({ variant, size }),
+        !still && "ember-press",
+        asChild && loading && "before:mr-2 before:inline-block before:size-4 before:animate-spin before:rounded-full before:border-2 before:border-current before:border-r-transparent before:content-['']",
+        className,
+      )}
       {...props}
     >
       {asChild ? (

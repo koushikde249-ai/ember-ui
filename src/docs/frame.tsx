@@ -49,6 +49,42 @@ export function Canvas({ label, children, className }: { label?: string; childre
 
 export function Snippet({ code }: { code: string }) {
   const [copied, setCopied] = React.useState(false);
+  const [copyError, setCopyError] = React.useState(false);
+  const resetTimer = React.useRef<number | undefined>(undefined);
+
+  React.useEffect(() => () => window.clearTimeout(resetTimer.current), []);
+
+  const copy = async () => {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(code);
+      } else {
+        const textarea = document.createElement("textarea");
+        textarea.value = code;
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        try {
+          textarea.select();
+          const succeeded = document.execCommand("copy");
+          if (!succeeded) throw new Error("Copy command was rejected");
+        } finally {
+          textarea.remove();
+        }
+      }
+      setCopyError(false);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+      setCopyError(true);
+    }
+
+    window.clearTimeout(resetTimer.current);
+    resetTimer.current = window.setTimeout(() => {
+      setCopied(false);
+      setCopyError(false);
+    }, 1400);
+  };
 
   return (
     <div className="relative min-w-0 max-w-full overflow-hidden rounded-lg bg-muted">
@@ -58,13 +94,10 @@ export function Snippet({ code }: { code: string }) {
       <button
         type="button"
         className="absolute top-2 right-2 inline-flex h-9 items-center rounded-md px-2.5 text-xs font-medium text-muted-foreground hover:bg-background hover:text-foreground"
-        onClick={() => {
-          void navigator.clipboard.writeText(code);
-          setCopied(true);
-          window.setTimeout(() => setCopied(false), 1400);
-        }}
+        onClick={() => void copy()}
+        aria-live="polite"
       >
-        {copied ? "Copied" : "Copy"}
+        {copied ? "Copied" : copyError ? "Copy failed" : "Copy"}
       </button>
     </div>
   );

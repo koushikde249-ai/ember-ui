@@ -18,7 +18,7 @@ export const Route = createRootRoute({
         name: "description",
         content: "Ember UI — a warm, editorial React component library with dark mode and accessible primitives.",
       },
-      { name: "theme-color", content: "#141210" },
+      { name: "theme-color", content: "#f6f1e8" },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },

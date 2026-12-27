@@ -20,20 +20,47 @@ function apply(theme: ThemeChoice) {
   document.documentElement.classList.toggle("dark", theme === "dark");
 }
 
+function updateThemeColor(theme: ThemeChoice) {
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  meta?.setAttribute("content", theme === "dark" ? "#141210" : "#f6f1e8");
+}
+
+function initialTheme(): ThemeChoice {
+  if (typeof window === "undefined") return "light";
+  try {
+    const stored = window.localStorage.getItem(STORAGE_KEY);
+    if (stored === "light" || stored === "dark") return stored;
+  } catch {
+    // Fall back to the system preference when storage is unavailable.
+  }
+  return preferred();
+}
+
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = React.useState<ThemeChoice>("light");
+  const [theme, setThemeState] = React.useState<ThemeChoice>(initialTheme);
 
   React.useLayoutEffect(() => {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
+    let stored: string | null = null;
+    try {
+      stored = window.localStorage.getItem(STORAGE_KEY);
+    } catch {
+      stored = null;
+    }
     const next: ThemeChoice = stored === "light" || stored === "dark" ? stored : preferred();
     setThemeState(next);
     apply(next);
+    updateThemeColor(next);
   }, []);
 
   const setTheme = React.useCallback((next: ThemeChoice) => {
     setThemeState(next);
     apply(next);
-    window.localStorage.setItem(STORAGE_KEY, next);
+    updateThemeColor(next);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, next);
+    } catch {
+      // Theme remains usable when storage is unavailable.
+    }
   }, []);
 
   const toggle = React.useCallback(() => {
