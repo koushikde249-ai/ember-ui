@@ -104,3 +104,7 @@ Tokens live in `src/styles.css` as CSS variables. Override them to reskin a cons
 `ThemeProvider` in `src/lib/theme.tsx` toggles the `dark` class and remembers the choice.
 
 Tailwind v4 reads those variables through `@theme inline` in the same file, so utilities like `bg-ember` and `shadow-border` follow the active theme. There is no separate `tailwind.config.js` — extend the kit by adding variables, not a JS preset.
+
+## Contributing
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Bugs and ideas use the issue templates. The project is [MIT](LICENSE) licensed.
