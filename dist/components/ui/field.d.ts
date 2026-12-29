@@ -4,6 +4,7 @@ type FieldContextValue = {
     id: string;
     describedBy?: string;
     invalid: boolean;
+    setMessagePresent: (present: boolean) => void;
 };
 export declare function useFieldControl(): FieldContextValue | null;
 declare function Field({ className, id, error, children, }: {

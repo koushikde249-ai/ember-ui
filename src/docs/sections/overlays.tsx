@@ -1,5 +1,16 @@
 import * as React from "react";
 import { CalendarClock, MoreHorizontal } from "lucide-react";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import {
   CommandDialog,
@@ -50,31 +61,48 @@ export function Dialogs() {
     <Section
       eyebrow="Overlays"
       title="A dialog that traps focus."
-      lede="Open it, tab through, and leave with Escape. The title is announced. The close control is a real button."
+      lede="Open it, tab through, and leave with Escape. The title is announced. An alert dialog asks before a hold is released."
     >
       <Canvas>
-        <Dialog>
-          <DialogTrigger asChild>
-            <Button>Note to the pass</Button>
-          </DialogTrigger>
-          <DialogContent>
-            <DialogHeader>
-              <DialogTitle>Before the first course</DialogTitle>
-              <DialogDescription>This stays on the ticket until the table is cleared.</DialogDescription>
-            </DialogHeader>
-            <Field>
-              <FieldLabel>Note</FieldLabel>
-              <Textarea value={note} onChange={(event) => setNote(event.target.value)} />
-            </Field>
-            <DialogFooter>
-              <Button
-                onClick={() => toast("Note sent", { description: note })}
-              >
-                Send
-              </Button>
-            </DialogFooter>
-          </DialogContent>
-        </Dialog>
+        <div className="flex flex-wrap gap-2">
+          <Dialog>
+            <DialogTrigger asChild>
+              <Button>Note to the pass</Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Before the first course</DialogTitle>
+                <DialogDescription>This stays on the ticket until the table is cleared.</DialogDescription>
+              </DialogHeader>
+              <Field>
+                <FieldLabel>Note</FieldLabel>
+                <Textarea value={note} onChange={(event) => setNote(event.target.value)} />
+              </Field>
+              <DialogFooter>
+                <Button onClick={() => toast("Note sent", { description: note })}>Send</Button>
+              </DialogFooter>
+            </DialogContent>
+          </Dialog>
+          <AlertDialog>
+            <AlertDialogTrigger asChild>
+              <Button variant="secondary">Release the table</Button>
+            </AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>Release table 12?</AlertDialogTitle>
+                <AlertDialogDescription>
+                  The hold ends now. The next party on the book can take the window seat.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>Keep the hold</AlertDialogCancel>
+                <AlertDialogAction variant="destructive" onClick={() => toast("Table released")}>
+                  Release
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+        </div>
       </Canvas>
     </Section>
   );

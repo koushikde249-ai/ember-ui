@@ -2,15 +2,17 @@ import * as React from "react";
 import { Flame } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Kbd } from "@/components/ui/kbd";
 import { Progress } from "@/components/ui/progress";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "@/components/ui/toast";
-import { Canvas, Section } from "@/docs/frame";
+import { Canvas, Section, Snippet } from "@/docs/frame";
 
 const courses = ["Snacks", "Greens", "Hearth", "Cheese", "Sweet"];
 
@@ -47,6 +49,60 @@ export function Cards() {
           </CardFooter>
         </Card>
       </Canvas>
+    </Section>
+  );
+}
+
+export function Avatars() {
+  return (
+    <Section
+      eyebrow="Display"
+      title="A face, or the initials."
+      lede="Avatar shows the image when it loads. If the source is missing, the fallback stays on the terracotta wash. Size is a class, not a new token."
+    >
+      <Canvas label="Fallback and a missing image">
+        <div className="flex flex-wrap items-end gap-6">
+          <div className="grid justify-items-center gap-2">
+            <Avatar>
+              <AvatarImage src="/portraits/mira.svg" alt="Mira Sen" />
+              <AvatarFallback>MS</AvatarFallback>
+            </Avatar>
+            <p className="text-xs text-muted-foreground">Image</p>
+          </div>
+          <div className="grid justify-items-center gap-2">
+            <Avatar>
+              <AvatarFallback>MS</AvatarFallback>
+            </Avatar>
+            <p className="text-xs text-muted-foreground">Initials</p>
+          </div>
+          <div className="grid justify-items-center gap-2">
+            <Avatar>
+              <AvatarImage src="/portraits/missing.svg" alt="" />
+              <AvatarFallback>AR</AvatarFallback>
+            </Avatar>
+            <p className="text-xs text-muted-foreground">Broken source</p>
+          </div>
+        </div>
+      </Canvas>
+      <Canvas label="Sizes">
+        <div className="flex flex-wrap items-end gap-4">
+          <Avatar className="size-8">
+            <AvatarFallback className="text-xs">MS</AvatarFallback>
+          </Avatar>
+          <Avatar>
+            <AvatarFallback>MS</AvatarFallback>
+          </Avatar>
+          <Avatar className="size-14">
+            <AvatarFallback className="text-base">MS</AvatarFallback>
+          </Avatar>
+        </div>
+      </Canvas>
+      <Snippet
+        code={`<Avatar>
+  <AvatarImage src="/portraits/mira.svg" alt="Mira Sen" />
+  <AvatarFallback>MS</AvatarFallback>
+</Avatar>`}
+      />
     </Section>
   );
 }
@@ -168,6 +224,34 @@ export function Feedback() {
           </div>
         </div>
       </Canvas>
+    </Section>
+  );
+}
+
+export function Keyboard() {
+  return (
+    <Section
+      eyebrow="Display"
+      title="Keys, named in the interface."
+      lede="Kbd is a quiet label for a shortcut. The studio search uses it for slash. Escape leaves a dialog. Enter sends the note."
+    >
+      <Canvas>
+        <ul className="grid gap-3 text-sm">
+          <li className="flex min-h-11 items-center justify-between gap-3">
+            <span>Search the library</span>
+            <Kbd>/</Kbd>
+          </li>
+          <li className="flex min-h-11 items-center justify-between gap-3">
+            <span>Leave a dialog</span>
+            <Kbd>Esc</Kbd>
+          </li>
+          <li className="flex min-h-11 items-center justify-between gap-3">
+            <span>Send the note</span>
+            <Kbd>Enter</Kbd>
+          </li>
+        </ul>
+      </Canvas>
+      <Snippet code={`<Kbd>/</Kbd>`} />
     </Section>
   );
 }

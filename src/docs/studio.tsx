@@ -15,7 +15,7 @@ import { cn, focusRing } from "@/lib/utils";
 import { useTheme } from "@/lib/theme";
 import { isSectionId, NAV, SECTIONS, type SectionId } from "@/docs/nav";
 import { Badges, Buttons, Toggles } from "@/docs/sections/actions";
-import { Cards, Accordions, Feedback, TabSection } from "@/docs/sections/display";
+import { Cards, Avatars, Accordions, Feedback, Keyboard, TabSection } from "@/docs/sections/display";
 import { Choices, Dates, Fields, Selects, Sliders } from "@/docs/sections/fields";
 import { Foundations } from "@/docs/sections/foundations";
 import { Commands, Dialogs, Menus, Popovers, Sheets, Tooltips } from "@/docs/sections/overlays";
@@ -67,6 +67,7 @@ function NavList({ current, onSelect }: { current: SectionId; onSelect: (id: Sec
                     onClick={() => onSelect(item.id)}
                     className={cn(
                       "flex min-h-11 w-full items-center rounded-md px-3 text-left text-sm md:min-h-9",
+                      focusRing,
                       active ? "bg-muted font-medium text-foreground" : "text-muted-foreground hover:text-foreground",
                     )}
                   >
@@ -118,23 +119,23 @@ function SectionView({ id, onJump }: { id: SectionId; onJump: (id: SectionId) =>
       return <Commands onJump={onJump} />;
     case "card":
       return <Cards />;
+    case "avatar":
+      return <Avatars />;
     case "tabs":
       return <TabSection />;
     case "accordion":
       return <Accordions />;
     case "feedback":
       return <Feedback />;
+    case "keyboard":
+      return <Keyboard />;
     default:
       return <Overview />;
   }
 }
 
 export function Studio() {
-  const [section, setSection] = React.useState<SectionId>(() => {
-    if (typeof window === "undefined") return "overview";
-    const fromHash = window.location.hash.replace("#", "");
-    return isSectionId(fromHash) ? fromHash : "overview";
-  });
+  const [section, setSection] = React.useState<SectionId>("overview");
   const [navOpen, setNavOpen] = React.useState(false);
   const [searchOpen, setSearchOpen] = React.useState(false);
 
@@ -203,7 +204,11 @@ export function Studio() {
         >
           <Menu className="size-4" />
         </button>
-        <button type="button" onClick={() => go("overview")} className="flex items-center gap-2 rounded-md">
+        <button
+          type="button"
+          onClick={() => go("overview")}
+          className={cn("flex items-center gap-2 rounded-md", focusRing)}
+        >
           <Mark />
           <span className="font-display text-lg font-medium tracking-tight">Ember</span>
         </button>
