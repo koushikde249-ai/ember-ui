@@ -23,6 +23,8 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTr
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { Canvas, Section, Snippet } from "@/docs/frame";
+import { SECTIONS, type SectionId } from "@/docs/nav";
+import { cn, focusRing } from "@/lib/utils";
 
 const facts = [
   ["Primitives", "Radix UI"],
@@ -30,10 +32,12 @@ const facts = [
   ["Styling", "Tailwind v4 tokens"],
   ["Themes", "Light and dark"],
   ["Motion", "150ms, press scale 0.96"],
-  ["Entry", "@/components/ui"],
+  ["License", "MIT"],
 ];
 
-export function Overview() {
+const catalog = SECTIONS.filter((item) => item.id !== "overview");
+
+export function Overview({ onJump }: { onJump: (id: SectionId) => void }) {
   const [windowSeat, setWindowSeat] = React.useState(true);
   const [name, setName] = React.useState("Mira Sen");
   const [party, setParty] = React.useState("2");
@@ -149,6 +153,47 @@ export function Overview() {
         </p>
       </Canvas>
 
+      <Canvas label="Install">
+        <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
+          The kit needs Tailwind CSS v4. Inside this repo the same components import from{" "}
+          <code className="font-mono text-foreground">@/components/ui</code>.
+        </p>
+        <div className="mt-4 grid gap-3">
+          <Snippet code={`npm install github:koushikde249-ai/ember-ui tw-animate-css`} />
+          <Snippet
+            code={`@import "tailwindcss";
+@import "tw-animate-css";
+@import "ember-ui/theme.css";`}
+          />
+          <Snippet
+            code={`import { Button } from "ember-ui";
+
+export function HoldTable() {
+  return <Button>Hold the table</Button>;
+}`}
+          />
+        </div>
+      </Canvas>
+
+      <Canvas label="Components">
+        <div className="grid gap-2 sm:grid-cols-2">
+          {catalog.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => onJump(item.id)}
+              className={cn(
+                "flex min-h-11 items-center justify-between gap-3 rounded-lg bg-background px-4 text-left shadow-border hover:shadow-border-hover",
+                focusRing,
+              )}
+            >
+              <span className="text-sm font-medium">{item.label}</span>
+              <span className="text-xs text-muted-foreground">{item.group}</span>
+            </button>
+          ))}
+        </div>
+      </Canvas>
+
       <dl className="grid min-w-0 gap-px overflow-hidden rounded-xl bg-line shadow-border sm:grid-cols-2">
         {facts.map(([term, detail]) => (
           <div key={term} className="bg-surface px-4 py-3">
@@ -157,14 +202,6 @@ export function Overview() {
           </div>
         ))}
       </dl>
-
-      <Snippet
-        code={`import { Button, Badge, Switch } from "@/components/ui";
-
-export function HoldTable() {
-  return <Button>Hold the table</Button>;
-}`}
-      />
     </Section>
   );
 }
