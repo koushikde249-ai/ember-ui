@@ -11,7 +11,7 @@ Warm editorial React components. Paper, ink, and one terracotta accent.
 
 ![Ember UI studio, dark](docs/studio-dark.png)
 
-Ember UI is a typed React 19 kit for interfaces that should feel like paper. Radix handles focus, keyboard, and dialogs. Variants are `cva`. Light and dark come from CSS variables. The studio in this repo is the live catalog: clone it, run `npm run dev`, then use the sidebar or press `/` to search.
+Ember UI is a typed React 19 kit for interfaces that should feel like paper. Radix handles focus, keyboard, and dialogs. Variants are `cva`. Light and dark come from CSS variables. The studio in this repo is the live catalog. It opens on a cover with a booking ticket and a visual index of every component. Clone it, run `npm run dev`, then use the sidebar or press `/` to search.
 
 ## Why Ember
 
@@ -172,7 +172,7 @@ npm install
 npm run dev
 ```
 
-The catalog opens on port 8080. Each page is a live example, with a snippet you can copy.
+The catalog opens on port 8080. The first screen is the cover. Each component page is a live example, with a snippet you can copy.
 
 ## Contributing
 

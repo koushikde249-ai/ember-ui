@@ -3,6 +3,7 @@
 ## Unreleased
 
 - The studio opens as a cover: a larger title, a printed booking ticket, and a visual catalog.
+- The README describes the studio cover.
 - The studio overview lists every component and shows the install snippet.
 - The studio header and footer link to the GitHub repository.
 - The README opens with badges, a component index, and the path from clone to a running studio.
