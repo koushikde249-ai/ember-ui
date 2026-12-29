@@ -83,10 +83,12 @@ function NavList({ current, onSelect }: { current: SectionId; onSelect: (id: Sec
   );
 }
 
+const REPO = "https://github.com/koushikde249-ai/ember-ui";
+
 function SectionView({ id, onJump }: { id: SectionId; onJump: (id: SectionId) => void }) {
   switch (id) {
     case "overview":
-      return <Overview />;
+      return <Overview onJump={onJump} />;
     case "foundations":
       return <Foundations />;
     case "button":
@@ -130,7 +132,7 @@ function SectionView({ id, onJump }: { id: SectionId; onJump: (id: SectionId) =>
     case "keyboard":
       return <Keyboard />;
     default:
-      return <Overview />;
+      return <Overview onJump={onJump} />;
   }
 }
 
@@ -187,6 +189,11 @@ export function Studio() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  React.useEffect(() => {
+    const label = SECTIONS.find((item) => item.id === section)?.label;
+    document.title = !label || section === "overview" ? "Ember UI" : `${label} · Ember UI`;
+  }, [section]);
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <a
@@ -227,6 +234,15 @@ export function Studio() {
           >
             <Search className="size-4" />
           </button>
+          <a
+            href={REPO}
+            className={cn(
+              "inline-flex h-11 items-center rounded-md px-3 text-sm text-muted-foreground hover:bg-muted hover:text-foreground",
+              focusRing,
+            )}
+          >
+            GitHub
+          </a>
           <ThemeToggle />
         </div>
       </header>
@@ -239,6 +255,15 @@ export function Studio() {
           <SectionView id={section} onJump={go} />
         </main>
       </div>
+
+      <footer className="border-t border-line">
+        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-6 text-sm text-muted-foreground md:px-5">
+          <p>MIT · React 19 · Tailwind v4</p>
+          <a href={REPO} className={cn("rounded-md hover:text-foreground", focusRing)}>
+            Source on GitHub
+          </a>
+        </div>
+      </footer>
 
       <Sheet open={navOpen} onOpenChange={setNavOpen}>
         <SheetContent side="left" className="max-w-xs">

@@ -1,20 +1,30 @@
 # Ember UI
 
-A typed React component kit with a warm editorial palette: paper, ink, and one terracotta accent. Radix primitives handle focus, keyboard, and dialogs. Variants are `cva`. Light and dark come from CSS variables.
+Warm editorial React components. Paper, ink, and one terracotta accent.
+
+[![check](https://github.com/koushikde249-ai/ember-ui/actions/workflows/check.yml/badge.svg)](https://github.com/koushikde249-ai/ember-ui/actions/workflows/check.yml)
+[![MIT](https://img.shields.io/badge/license-MIT-a33e22)](LICENSE)
+[![React 19](https://img.shields.io/badge/react-19-1c1916)](https://react.dev)
+[![Tailwind v4](https://img.shields.io/badge/tailwind-v4-1c1916)](https://tailwindcss.com)
 
 ![Ember UI studio, light](docs/studio-light.png)
 
 ![Ember UI studio, dark](docs/studio-dark.png)
 
-The studio in this repo is the live demo. Clone it and run `npm run dev`, then use the sidebar or press `/` to search.
+Ember UI is a typed React 19 kit for interfaces that should feel like paper. Radix handles focus, keyboard, and dialogs. Variants are `cva`. Light and dark come from CSS variables. The studio in this repo is the live catalog: clone it, run `npm run dev`, then use the sidebar or press `/` to search.
 
-## Free
+## Why Ember
 
-MIT licensed. No account, no fee, and no usage limit. The typefaces are Figtree and Fraunces from Google Fonts, which are free to use.
+- One accent, warm neutrals, and two typefaces. No theme config file.
+- Accessible primitives underneath the styled parts.
+- Light and dark from the same tokens. Override a few CSS variables to reskin an app.
+- MIT licensed. No account, no fee, and no usage limit.
+
+If the kit is useful in your app, a star on GitHub helps other people find it.
 
 ## Install
 
-The kit needs Tailwind CSS v4. Open and close motion also uses the free `tw-animate-css` package.
+The kit needs Tailwind CSS v4. Open and close motion also uses the free `tw-animate-css` package. Figtree and Fraunces load from Google Fonts through `ember-ui/theme.css`.
 
 ```bash
 npm install github:koushikde249-ai/ember-ui tw-animate-css
@@ -34,9 +44,16 @@ export function Hold() {
 }
 ```
 
-`ember-ui/theme.css` loads the fonts and the paper, ink, and terracotta tokens, plus the press and accordion motion.
-
 Inside this repository the same components are imported from `@/components/ui`.
+
+## Components
+
+| Group | In the kit |
+| --- | --- |
+| Actions | Button, Badge, Toggle |
+| Inputs | Field, Input, Textarea, Select, Checkbox, Radio, Switch, Slider, Calendar |
+| Overlays | Dialog, Alert dialog, Sheet, Menu, Popover, Tooltip, Command |
+| Display | Card, Avatar, Tabs, Accordion, Alert, Progress, Skeleton, Separator, Scroll area, Keyboard, Toast |
 
 ## Button
 
@@ -144,8 +161,19 @@ Tokens live in `src/styles.css` as CSS variables. Override them to reskin a cons
 
 `ThemeProvider` in `src/lib/theme.tsx` toggles the `dark` class and remembers the choice.
 
-Tailwind v4 reads those variables through `@theme inline` in the same file, so utilities like `bg-ember` and `shadow-border` follow the active theme. There is no separate `tailwind.config.js` — extend the kit by adding variables, not a JS preset.
+Tailwind v4 reads those variables through `@theme inline` in the same file, so utilities like `bg-ember` and `shadow-border` follow the active theme. Extend the kit by adding variables.
+
+## Studio
+
+```bash
+git clone https://github.com/koushikde249-ai/ember-ui.git
+cd ember-ui
+npm install
+npm run dev
+```
+
+The catalog opens on port 8080. Each page is a live example, with a snippet you can copy.
 
 ## Contributing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Bugs and ideas use the issue templates. The project is [MIT](LICENSE) licensed.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Bugs and ideas use the issue templates. Changes are listed in [CHANGELOG.md](CHANGELOG.md). The project is [MIT](LICENSE) licensed.
