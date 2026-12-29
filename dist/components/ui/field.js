@@ -8,17 +8,19 @@ function a() {
 	return e.useContext(i);
 }
 function o({ className: n, id: a, error: o, children: s }) {
-	let c = e.useId(), l = a ?? c, u = o ? `${l}-message` : void 0, d = e.useMemo(() => ({
+	let c = e.useId(), l = a ?? c, [u, d] = e.useState(!1), f = u ? `${l}-message` : void 0, p = e.useMemo(() => ({
 		id: l,
-		describedBy: u,
-		invalid: !!o
+		describedBy: f,
+		invalid: !!o,
+		setMessagePresent: d
 	}), [
 		l,
-		u,
-		o
+		f,
+		o,
+		d
 	]);
 	return /* @__PURE__ */ r(i.Provider, {
-		value: d,
+		value: p,
 		children: /* @__PURE__ */ r("div", {
 			className: t("grid gap-1.5", n),
 			children: s
@@ -33,12 +35,14 @@ function s({ className: e, ...t }) {
 		...t
 	});
 }
-function c({ className: e, children: n, error: i }) {
-	let o = a();
-	return n ? /* @__PURE__ */ r("p", {
-		id: o?.describedBy,
-		className: t("text-sm", i || o?.invalid ? "text-danger" : "text-muted-foreground", e),
-		children: n
+function c({ className: n, children: i, error: o }) {
+	let s = a(), c = s?.setMessagePresent, l = !!i;
+	return e.useLayoutEffect(() => {
+		if (c) return c(l), () => c(!1);
+	}, [l, c]), i ? /* @__PURE__ */ r("p", {
+		id: s ? `${s.id}-message` : void 0,
+		className: t("text-sm", o || s?.invalid ? "text-danger" : "text-muted-foreground", n),
+		children: i
 	}) : null;
 }
 export { o as Field, s as FieldLabel, c as FieldMessage, a as useFieldControl };

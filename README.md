@@ -67,7 +67,24 @@ Sizes: `sm`, `md`, `lg`, `icon`.
 
 `Input` and `Textarea` take a ref and pick up `id`, `aria-invalid`, and `aria-describedby` from `Field`.
 
-## Card, badge, avatar
+## Avatar
+
+```tsx
+<Avatar>
+  <AvatarImage src="/portraits/mira.svg" alt="Mira Sen" />
+  <AvatarFallback>MS</AvatarFallback>
+</Avatar>
+```
+
+If the image fails, the initials stay. Override `className` for a smaller or larger circle.
+
+## Keyboard
+
+```tsx
+<Kbd>/</Kbd>
+```
+
+## Card and badge
 
 ```tsx
 <Card>
@@ -80,13 +97,11 @@ Sizes: `sm`, `md`, `lg`, `icon`.
 
 <Badge>Confirmed</Badge>
 <Badge variant="danger">No-show</Badge>
-
-<Avatar>
-  <AvatarFallback>MS</AvatarFallback>
-</Avatar>
 ```
 
 ## Dialog
+
+Use `Dialog` for a note or a form. Use `AlertDialog` when the action needs a confirm. `AlertDialogAction` is primary by default; pass `variant="destructive"` when the confirm cannot be undone.
 
 ```tsx
 <Dialog>

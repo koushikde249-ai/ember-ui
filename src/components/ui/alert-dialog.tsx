@@ -81,10 +81,13 @@ function AlertDialogCancel({
 
 function AlertDialogAction({
   className,
+  variant = "primary",
   ...props
-}: React.ComponentProps<typeof AlertDialogPrimitive.Action>) {
+}: React.ComponentProps<typeof AlertDialogPrimitive.Action> & {
+  variant?: "primary" | "destructive";
+}) {
   return (
-    <AlertDialogPrimitive.Action className={cn(buttonVariants({ variant: "destructive" }), className)} {...props} />
+    <AlertDialogPrimitive.Action className={cn(buttonVariants({ variant }), className)} {...props} />
   );
 }
 

@@ -6,6 +6,7 @@ type FieldContextValue = {
   id: string;
   describedBy?: string;
   invalid: boolean;
+  setMessagePresent: (present: boolean) => void;
 };
 
 const FieldContext = React.createContext<FieldContextValue | null>(null);
@@ -27,10 +28,11 @@ function Field({
 }) {
   const uid = React.useId();
   const fieldId = id ?? uid;
-  const describedBy = error ? `${fieldId}-message` : undefined;
+  const [messagePresent, setMessagePresent] = React.useState(false);
+  const describedBy = messagePresent ? `${fieldId}-message` : undefined;
   const value = React.useMemo(
-    () => ({ id: fieldId, describedBy, invalid: Boolean(error) }),
-    [fieldId, describedBy, error],
+    () => ({ id: fieldId, describedBy, invalid: Boolean(error), setMessagePresent }),
+    [fieldId, describedBy, error, setMessagePresent],
   );
 
   return (
@@ -55,10 +57,19 @@ function FieldMessage({
   error?: boolean;
 }) {
   const field = useFieldControl();
+  const setMessagePresent = field?.setMessagePresent;
+  const present = Boolean(children);
+
+  React.useLayoutEffect(() => {
+    if (!setMessagePresent) return;
+    setMessagePresent(present);
+    return () => setMessagePresent(false);
+  }, [present, setMessagePresent]);
+
   if (!children) return null;
   return (
     <p
-      id={field?.describedBy}
+      id={field ? `${field.id}-message` : undefined}
       className={cn("text-sm", error || field?.invalid ? "text-danger" : "text-muted-foreground", className)}
     >
       {children}

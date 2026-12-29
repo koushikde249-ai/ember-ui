@@ -39,9 +39,11 @@ export const NAV = [
     group: "Display",
     items: [
       { id: "card", label: "Card" },
+      { id: "avatar", label: "Avatar" },
       { id: "tabs", label: "Tabs" },
       { id: "accordion", label: "Accordion" },
       { id: "feedback", label: "Feedback" },
+      { id: "keyboard", label: "Keyboard" },
     ],
   },
 ] as const;

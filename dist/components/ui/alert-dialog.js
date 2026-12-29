@@ -46,10 +46,10 @@ function f({ className: i, ...a }) {
 		...a
 	});
 }
-function p({ className: i, ...a }) {
+function p({ className: i, variant: a = "primary", ...o }) {
 	return /* @__PURE__ */ r(e.Action, {
-		className: t(n({ variant: "destructive" }), i),
-		...a
+		className: t(n({ variant: a }), i),
+		...o
 	});
 }
 export { a as AlertDialog, p as AlertDialogAction, f as AlertDialogCancel, s as AlertDialogContent, u as AlertDialogDescription, d as AlertDialogFooter, c as AlertDialogHeader, l as AlertDialogTitle, o as AlertDialogTrigger };
