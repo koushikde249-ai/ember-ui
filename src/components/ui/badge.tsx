@@ -11,6 +11,7 @@ const badgeVariants = cva(
         soft: "bg-ember-soft text-ember",
         neutral: "bg-muted text-foreground",
         danger: "bg-danger-soft text-danger",
+        destructive: "bg-danger-soft text-danger",
       },
     },
     defaultVariants: { variant: "soft" },

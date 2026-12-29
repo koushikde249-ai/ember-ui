@@ -8,7 +8,8 @@ var r = e("inline-flex h-6 items-center gap-1.5 rounded-full px-2.5 text-xs font
 		solid: "bg-ember text-ember-foreground",
 		soft: "bg-ember-soft text-ember",
 		neutral: "bg-muted text-foreground",
-		danger: "bg-danger-soft text-danger"
+		danger: "bg-danger-soft text-danger",
+		destructive: "bg-danger-soft text-danger"
 	} },
 	defaultVariants: { variant: "soft" }
 });

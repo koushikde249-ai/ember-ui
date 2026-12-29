@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap");
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
@@ -84,3 +86,58 @@
     0 18px 44px -16px rgb(0 0 0 / 0.6);
   color-scheme: dark;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ember-press:active:not(:disabled) {
+    scale: 0.96;
+  }
+}
+
+.ember-motion {
+  animation-fill-mode: both;
+}
+
+.ember-select {
+  width: var(--radix-select-trigger-width);
+  max-height: 16rem;
+}
+
+.ember-sheet-bottom {
+  max-height: min(85dvh, 40rem);
+}
+
+@keyframes ember-accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes ember-accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+.ember-acc[data-state="open"] {
+  animation: ember-accordion-down 180ms ease-out;
+}
+
+.ember-acc[data-state="closed"] {
+  animation: ember-accordion-up 140ms ease-in;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ember-press,
+  .ember-motion,
+  .ember-acc {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+

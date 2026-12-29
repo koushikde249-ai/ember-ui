@@ -98,9 +98,10 @@ export function Badges() {
           <Badge>Confirmed</Badge>
           <Badge variant="neutral">Waitlist</Badge>
           <Badge variant="danger">No-show</Badge>
+          <Badge variant="destructive">Released</Badge>
         </div>
       </Canvas>
-      <Snippet code={`<Badge>Confirmed</Badge>\n<Badge variant="danger">No-show</Badge>`} />
+      <Snippet code={`<Badge>Confirmed</Badge>\n<Badge variant="destructive">Released</Badge>`} />
     </Section>
   );
 }

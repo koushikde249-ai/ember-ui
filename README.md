@@ -8,22 +8,33 @@ A typed React component kit with a warm editorial palette: paper, ink, and one t
 
 The studio in this repo is the live demo. Clone it and run `npm run dev`, then use the sidebar or press `/` to search.
 
+## Free
+
+MIT licensed. No account, no fee, and no usage limit. The typefaces are Figtree and Fraunces from Google Fonts, which are free to use.
+
 ## Install
 
+The kit needs Tailwind CSS v4. Open and close motion also uses the free `tw-animate-css` package.
+
 ```bash
-npm install github:koushikde249-ai/ember-ui
+npm install github:koushikde249-ai/ember-ui tw-animate-css
+```
+
+```css
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "ember-ui/theme.css";
 ```
 
 ```tsx
 import { Button } from "ember-ui";
-import "ember-ui/theme.css";
 
 export function Hold() {
   return <Button>Hold the table</Button>;
 }
 ```
 
-The app that uses the kit needs Tailwind CSS v4. `ember-ui/theme.css` adds the paper, ink, and terracotta tokens (`bg-ember`, `shadow-border`, and the rest).
+`ember-ui/theme.css` loads the fonts and the paper, ink, and terracotta tokens, plus the press and accordion motion.
 
 Inside this repository the same components are imported from `@/components/ui`.
 

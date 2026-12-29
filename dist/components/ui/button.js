@@ -38,17 +38,22 @@ var l = t([
 		variant: "primary",
 		size: "md"
 	}
-}), u = r.forwardRef(function({ className: t, variant: r, size: a, asChild: u = !1, loading: d = !1, still: f = !1, disabled: p, children: m, ...h }, g) {
-	return /* @__PURE__ */ s(u ? e : "button", {
-		ref: g,
+}), u = r.forwardRef(function({ className: t, variant: r, size: a, asChild: u = !1, loading: d = !1, still: f = !1, disabled: p, children: m, onClick: h, ...g }, _) {
+	let v = u ? e : "button", y = !!(p || d);
+	return /* @__PURE__ */ s(v, {
+		ref: _,
 		"data-loading": d ? "" : void 0,
 		"aria-busy": d || void 0,
-		disabled: p || d,
+		"aria-disabled": y || void 0,
+		disabled: u ? void 0 : y,
+		onClick: (e) => {
+			y ? (e.preventDefault(), e.stopPropagation()) : h?.(e);
+		},
 		className: i(l({
 			variant: r,
 			size: a
-		}), !f && "ember-press", t),
-		...h,
+		}), !f && "ember-press", u && d && "before:mr-2 before:inline-block before:size-4 before:animate-spin before:rounded-full before:border-2 before:border-current before:border-r-transparent before:content-['']", t),
+		...g,
 		children: u ? m : /* @__PURE__ */ c(o, { children: [d ? /* @__PURE__ */ s(n, {
 			className: "animate-spin",
 			"aria-hidden": !0
