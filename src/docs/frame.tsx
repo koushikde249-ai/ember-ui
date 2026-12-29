@@ -24,11 +24,12 @@ export function Section({
       <h1
         ref={headingRef}
         tabIndex={-1}
-        className="mt-2 font-display text-4xl font-medium tracking-tight outline-none md:text-5xl"
+        className="mt-2 font-display text-4xl font-medium tracking-tight outline-none md:text-6xl"
       >
         {title}
       </h1>
-      <p className="mt-3 max-w-xl text-base leading-relaxed text-muted-foreground">{lede}</p>
+      <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">{lede}</p>
+      <div className="mt-5 h-px w-16 bg-ember" aria-hidden />
       <div className="mt-8 grid min-w-0 gap-6">{children}</div>
     </article>
   );
@@ -36,9 +37,10 @@ export function Section({
 
 export function Canvas({ label, children, className }: { label?: string; children: React.ReactNode; className?: string }) {
   return (
-    <div className="min-w-0 max-w-full overflow-hidden rounded-xl bg-surface shadow-border">
+    <div className="min-w-0 max-w-full overflow-hidden rounded-2xl bg-surface shadow-border">
       {label ? (
-        <div className="border-b border-line px-5 py-3 text-xs font-medium tracking-widest text-muted-foreground uppercase">
+        <div className="flex items-center gap-3 border-b border-line px-5 py-3 text-xs font-medium tracking-widest text-muted-foreground uppercase">
+          <span className="size-1.5 rounded-full bg-ember" aria-hidden />
           {label}
         </div>
       ) : null}

@@ -66,9 +66,11 @@ function NavList({ current, onSelect }: { current: SectionId; onSelect: (id: Sec
                     aria-current={active ? "page" : undefined}
                     onClick={() => onSelect(item.id)}
                     className={cn(
-                      "flex min-h-11 w-full items-center rounded-md px-3 text-left text-sm md:min-h-9",
+                      "relative flex min-h-11 w-full items-center rounded-md px-3 text-left text-sm md:min-h-9",
                       focusRing,
-                      active ? "bg-muted font-medium text-foreground" : "text-muted-foreground hover:text-foreground",
+                      active
+                        ? "bg-ember-soft font-medium text-foreground"
+                        : "text-muted-foreground hover:bg-muted/70 hover:text-foreground",
                     )}
                   >
                     {item.label}
@@ -195,14 +197,14 @@ export function Studio() {
   }, [section]);
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="ember-studio min-h-screen text-foreground">
       <a
         href="#content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:shadow-pop"
       >
         Skip to content
       </a>
-      <header className="sticky top-0 z-40 flex h-14 items-center gap-2 border-b border-line bg-background/90 px-3 backdrop-blur-md md:px-5">
+      <header className="sticky top-0 z-40 flex h-16 items-center gap-2 border-b border-line bg-background/80 px-3 backdrop-blur-md md:px-6">
         <button
           type="button"
           className={cn("inline-flex size-11 items-center justify-center rounded-md hover:bg-muted md:hidden", focusRing)}
@@ -217,9 +219,9 @@ export function Studio() {
           className={cn("flex items-center gap-2 rounded-md", focusRing)}
         >
           <Mark />
-          <span className="font-display text-lg font-medium tracking-tight">Ember</span>
+          <span className="font-display text-xl font-medium tracking-tight">Ember</span>
         </button>
-        <span className="hidden text-sm text-muted-foreground sm:inline">UI</span>
+        <span className="hidden text-sm text-muted-foreground sm:inline">Studio</span>
         <div className="ml-auto flex items-center gap-1">
           <Button variant="ghost" className="hidden md:inline-flex" onClick={() => setSearchOpen(true)}>
             <Search />
@@ -248,17 +250,17 @@ export function Studio() {
       </header>
 
       <div className="mx-auto grid w-full max-w-6xl md:grid-cols-[220px_minmax(0,1fr)]">
-        <aside className="sticky top-14 hidden h-[calc(100vh-3.5rem)] overflow-y-auto border-r border-line px-3 py-6 md:block">
+        <aside className="sticky top-16 hidden h-[calc(100vh-4rem)] overflow-y-auto border-r border-line px-3 py-7 md:block">
           <NavList current={section} onSelect={go} />
         </aside>
-        <main id="content" className="min-w-0 px-4 py-8 md:px-10 md:py-12">
+        <main id="content" className="min-w-0 px-4 py-8 md:px-12 md:py-14">
           <SectionView id={section} onJump={go} />
         </main>
       </div>
 
       <footer className="border-t border-line">
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-6 text-sm text-muted-foreground md:px-5">
-          <p>MIT · React 19 · Tailwind v4</p>
+          <p>Paper, ink, one ember · MIT</p>
           <a href={REPO} className={cn("rounded-md hover:text-foreground", focusRing)}>
             Source on GitHub
           </a>
