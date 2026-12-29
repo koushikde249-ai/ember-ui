@@ -88,12 +88,12 @@ export function Snippet({ code }: { code: string }) {
 
   return (
     <div className="relative min-w-0 max-w-full overflow-hidden rounded-lg bg-muted">
-      <pre className="max-w-full min-w-0 overflow-x-auto p-4 pr-20 font-mono text-xs leading-relaxed text-foreground">
+      <pre className="max-w-full min-w-0 overflow-x-auto p-4 pr-24 font-mono text-xs leading-relaxed text-foreground">
         <code>{code}</code>
       </pre>
       <button
         type="button"
-        className="absolute top-2 right-2 inline-flex h-9 items-center rounded-md px-2.5 text-xs font-medium text-muted-foreground hover:bg-background hover:text-foreground"
+        className="absolute top-2 right-2 inline-flex h-9 items-center rounded-md px-2.5 text-xs font-medium text-muted-foreground hover:bg-background hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
         onClick={() => void copy()}
         aria-live="polite"
       >

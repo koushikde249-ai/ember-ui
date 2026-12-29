@@ -21,6 +21,8 @@ npm run dev
 
 The studio opens on port 8080. The sidebar is the playground. Press `/` to search components.
 
+`npm run build:lib` writes the installable package to `dist`. Do that if you change a component's public types.
+
 ## Where things live
 
 | Path | What it is |

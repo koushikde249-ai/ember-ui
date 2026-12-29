@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "outDir": "dist",
+    "rootDir": "src",
+    "allowImportingTsExtensions": false
+  },
+  "include": ["src/index.ts", "src/components/ui/**/*.ts", "src/components/ui/**/*.tsx", "src/lib/utils.ts", "src/lib/theme.tsx"]
+}

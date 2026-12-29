@@ -2,15 +2,30 @@
 
 A typed React component kit with a warm editorial palette: paper, ink, and one terracotta accent. Radix primitives handle focus, keyboard, and dialogs. Variants are `cva`. Light and dark come from CSS variables.
 
-The studio in this app is the component playground. Open it and use the sidebar, or press `/` to search.
+![Ember UI studio, light](docs/studio-light.png)
 
-## Use it here
+![Ember UI studio, dark](docs/studio-dark.png)
 
-```tsx
-import { Button, Input, Textarea, Card, Badge, Avatar, Dialog, toast } from "@/components/ui";
+The studio in this repo is the live demo. Clone it and run `npm run dev`, then use the sidebar or press `/` to search.
+
+## Install
+
+```bash
+npm install github:koushikde249-ai/ember-ui
 ```
 
-The same exports are available from `src/index.ts`.
+```tsx
+import { Button } from "ember-ui";
+import "ember-ui/theme.css";
+
+export function Hold() {
+  return <Button>Hold the table</Button>;
+}
+```
+
+The app that uses the kit needs Tailwind CSS v4. `ember-ui/theme.css` adds the paper, ink, and terracotta tokens (`bg-ember`, `shadow-border`, and the rest).
+
+Inside this repository the same components are imported from `@/components/ui`.
 
 ## Button
 
